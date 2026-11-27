@@ -1,0 +1,46 @@
+# WAM2layers v3 settings of the AguaTrack-ARCO-SA tracking.
+#
+# The physical and numerical settings below are those of the published dataset, as stored in the
+# attribute WAM2Layers_config of its daily stores. run_receptors.py reads this file, sets
+# tagging_region to one receptor cell and output_folder to one folder per cell, and runs
+# `wam2layers track` for each cell. Relative paths are taken relative to this file.
+#
+# The dates are an example that reproduces December 2019 of the dataset (see README.md):
+# precipitation is tagged on every day, and the backward integration starts on 31 January 2020,
+# 23:00, as for the dataset. January 2020 is the warm-up month and is discarded.
+
+# ERA5 input. `wam2layers preprocess era5 config.yaml` reads ERA5 files named by filename_template
+# ({levtype} and {variable} are filled in by WAM2layers) and writes one file per day,
+# {date}_fluxes_storages.nc, to preprocessed_data_folder, which the tracking reads.
+filename_template: ERA5/{year}_{month:02d}/ERA5_{year}-{month:02d}-{day:02d}{levtype}_{variable}.nc
+preprocessed_data_folder: preprocessed_data
+output_folder: output
+calendar: standard
+
+# Direction and domain: 90 W - 25 W, 60 S - 15 N, as [west, south, east, north].
+tracking_direction: backward
+tracking_domain: [-90.0, -60.0, -25.0, 15.0]
+tagging_region: [-90.0, -60.0, -25.0, 15.0]   # replaced per receptor cell by run_receptors.py
+periodic_boundary: false
+
+# Dates. In the dataset every day is tagged, so the tagging and tracking dates are the same.
+preprocess_start_date: "2019-12-01T00:00"
+preprocess_end_date: "2020-01-31T23:59"
+tracking_start_date: "2019-12-01T00:00"
+tracking_end_date: "2020-01-31T23:00"
+tagging_start_date: "2019-12-01T00:00"
+tagging_end_date: "2020-01-31T23:00"
+
+# Time stepping and output
+input_frequency: 1h
+timestep: 600            # seconds
+output_frequency: 1D
+restart: false
+
+# Vertical structure: 22 ERA5 model levels, split into two layers
+level_type: model_levels
+levels: [20, 40, 60, 80, 90, 95, 100, 105, 110, 115, 120, 123, 125, 128, 130, 131, 132, 133, 134, 135, 136, 137]
+level_layer_boundary: 111
+pressure_boundary_factor: 0.72878581
+pressure_boundary_offset: 7438.803223
+kvf: 3.0
