@@ -6,22 +6,24 @@ this script to:
   1. Drop the leading raw YAML header cell that jupytext writes on
      conversion (it's required round-trip metadata in the .py source but
      is noise in the rendered .ipynb).
-  2. Clear all cell outputs and reset execution counts. Keeps the repo
-     small, avoids merge conflicts, and ensures Colab readers run their
-     own cells from a clean slate.
+  2. With --clear-outputs only: clear all cell outputs and reset execution
+     counts. The published notebooks keep their outputs, so that readers
+     see the results without running them; regenerate them with
+     `jupyter nbconvert --to notebook --execute --inplace notebooks/*.ipynb`.
 
 Usage:
-    uv run python tools/strip_jupytext_header.py
+    uv run python tools/strip_jupytext_header.py [--clear-outputs]
 """
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
 NOTEBOOKS = sorted(Path("notebooks").glob("*.ipynb"))
 
 
-def clean_one(path: Path) -> tuple[bool, bool]:
+def clean_one(path: Path, clear_outputs: bool) -> tuple[bool, bool]:
     nb = json.loads(path.read_text())
     stripped = False
     cleared = False
@@ -32,7 +34,7 @@ def clean_one(path: Path) -> tuple[bool, bool]:
             nb["cells"].pop(0)
             stripped = True
 
-    for cell in nb["cells"]:
+    for cell in nb["cells"] if clear_outputs else []:
         if cell["cell_type"] == "code":
             if cell.get("outputs"):
                 cell["outputs"] = []
@@ -47,8 +49,11 @@ def clean_one(path: Path) -> tuple[bool, bool]:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--clear-outputs", action="store_true", help="also clear outputs and execution counts")
+    args = parser.parse_args()
     for p in NOTEBOOKS:
-        stripped, cleared = clean_one(p)
+        stripped, cleared = clean_one(p, args.clear_outputs)
         flags = []
         if stripped:
             flags.append("header")
