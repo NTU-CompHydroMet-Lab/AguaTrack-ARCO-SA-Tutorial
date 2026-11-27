@@ -1,7 +1,7 @@
 [project]
 name = "aguatrack-arco-sa-tutorial"
 version = "0.1.0"
-description = "Tutorial notebooks for the AguaTrack-ARCO-SA dataset (WAM2Layers backward moisture-tracking, South America, 0.25 degree daily, 1990-2019)."
+description = "Notebooks and scripts for the AguaTrack-ARCO-SA dataset (WAM2layers backward moisture tracking, South America, 0.25 degree, daily, 1990-2019)."
 readme = "README.md"
 requires-python = ">=3.11"
 # Versions below pin the exact stack the notebooks were authored
@@ -24,4 +24,11 @@ dependencies = [
     "tqdm==4.67.3",
     "xarray==2026.4.0",
     "zarr==3.1.6",
+]
+
+[project.optional-dependencies]
+# Rerunning the tracking (tracking/) and the resolution test (resolution_test/):
+#   uv sync --extra tracking
+tracking = [
+    "wam2layers==3.3.1",
 ]

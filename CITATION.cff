@@ -1,22 +1,24 @@
 # CITATION.cff
 #
 # To cite the AguaTrack-ARCO-SA dataset itself, see the dataset card on
-# HuggingFace. The data paper entry under `references` will be added
-# once it is accepted.
+# Hugging Face. The data paper entry under `references` will be added
+# once it is published.
 # See https://citation-file-format.github.io/ for the schema.
 
 cff-version: 1.2.0
-message: "If you use this tutorial repository, please cite it via the Zenodo DOI below. To cite the AguaTrack-ARCO-SA dataset itself, see the dataset card on HuggingFace."
+message: "If you use this tutorial repository, please cite it via the Zenodo DOI below. To cite the AguaTrack-ARCO-SA dataset itself, see the dataset card on Hugging Face."
 title: "AguaTrack-ARCO-SA Tutorial"
 abstract: >-
-  Companion notebooks for the AguaTrack-ARCO-SA dataset (WAM2Layers
-  backward moisture-tracking output over South America, 0.25° daily,
-  1990–2019).
-  Six Colab-runnable tutorials reproduce the data-paper figures: a
-  flash-flood event analysis (Serra do Mar 2011), a precipitationshed
-  climatology (Santa Cruz, Bolivia), ENSO-phase source composites
-  (Central Chile), the Central-Chile megadrought decade, and a
-  monthly precipitationshed view of one city across a single year.
+  Companion code for the AguaTrack-ARCO-SA dataset (WAM2layers v3
+  backward moisture tracking over South America, 0.25°, daily,
+  1990–2019). Colab-runnable notebooks introduce the data and draw five
+  figures of the data paper: moisture uptake around the Serra do Mar
+  flood of January 2011, thirty-year precipitationsheds of six cities,
+  ENSO composites for central-south Chile, the central-Chile
+  megadrought, and monthly precipitationsheds of one city. Scripts
+  reproduce the other figures and the tables of the paper, rerun the
+  tracking with WAM2layers for selected receptor cells, and run the
+  resolution test of the paper.
 authors:
   - family-names: "Lin"
     given-names: "Sung Che"

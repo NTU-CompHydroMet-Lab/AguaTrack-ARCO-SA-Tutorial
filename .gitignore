@@ -1,13 +1,12 @@
 # Local data archives — too large for git. The HydroBASINS basin
-# shapefile (3.6 MB) is whitelisted below; it ships with the repo so
-# Colab users can download it for the basin overlay in notebook 02.
+# shapefile (3.6 MB) is whitelisted below; it ships with the repo for the
+# La Plata basin outline in figures/ and resolution_test/.
 data/*
 !data/hybas_sa_lev02_v1c/
 .venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
-sync_shp_from_lorenz.sh
 
 # Local editor / tooling
 .claude/
@@ -23,6 +22,21 @@ outputs/
 # Whitelist the build helper that the README references.
 *.py
 !tools/strip_jupytext_header.py
+# Scripts published as .py: the figures and tables of the paper, rerunning the tracking, the
+# resolution test of Appendix A5, and the helper that opens several years as one dataset.
+!figures/*.py
+!tracking/*.py
+!resolution_test/*.py
+!tools/open_years.py
+
+# Input and output of figures/, tracking/ and resolution_test/ with their default paths
+figures/derived/
+figures/output/
+tracking/ERA5/
+tracking/preprocessed_data/
+tracking/output/
+tracking/stores/
+resolution_test/work/
 
 # Lock file pins exact resolved transitive deps. We pin direct deps in
 # pyproject.toml instead so contributors stay reproducible without
