@@ -31,4 +31,5 @@ dependencies = [
 #   uv sync --extra tracking
 tracking = [
     "wam2layers==3.3.1",
+    "global-land-mask==1.0.0",
 ]

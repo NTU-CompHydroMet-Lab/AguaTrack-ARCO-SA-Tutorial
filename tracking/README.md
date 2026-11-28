@@ -9,6 +9,7 @@ selected cells and period, and compare the result with the published dataset.
 |---|---|
 | `config.yaml` | The WAM2layers settings of the dataset, with example dates |
 | `receptors.csv` | The 25,186 receptor cells: `tagging_mask` index, `tag_lat`, `tag_lon` |
+| `make_receptors.py` | Builds `receptors.csv` from the land mask |
 | `run_receptors.py` | Runs `wam2layers track` for one receptor cell at a time, several cells in parallel |
 | `write_daily_store.py` | Writes one year of the tracking output to a daily Zarr store, with the chunks and compression of the published stores |
 | `write_aggregated_stores.py` | Writes the monthly and yearly stores from the daily stores |
@@ -31,7 +32,7 @@ holds for that cell.
 
 ```bash
 uv sync --extra tracking      # from the repository root, or:
-pip install wam2layers==3.3.1 xarray zarr dask netcdf4 pandas pyyaml huggingface_hub
+pip install wam2layers==3.3.1 global-land-mask==1.0.0 xarray zarr dask netcdf4 pandas pyyaml huggingface_hub
 ```
 
 
@@ -45,9 +46,23 @@ and preprocessed with the ERA5 module of WAM2layers:
 wam2layers preprocess era5 config.yaml
 ```
 
-This writes one file per day, `{date}_fluxes_storages.nc`, to `preprocessed_data/`. See the
-[WAM2layers documentation](https://wam2layers.readthedocs.io) for the ERA5 variables it needs. We do not
-provide a download script. Set the preprocessing dates to cover the tracking period.
+This writes one file per day, `{date}_fluxes_storages.nc`, to `preprocessed_data/`. For the download of
+ERA5 and the preprocessing, follow the [WAM2layers repository](https://github.com/WAM2layers/WAM2layers)
+and its [documentation](https://wam2layers.readthedocs.io), which list the ERA5 variables it needs. Set
+the preprocessing dates to cover the tracking period.
+
+### Receptor list
+
+`receptors.csv` is part of the repository and is also stored in every Zarr store (`tag_lat`, `tag_lon`).
+To build it again from the land mask:
+
+```bash
+python make_receptors.py --check receptors.csv     # prints "identical" for the published list
+```
+
+A receptor is a 0.25° cell whose centre lies on land in the 1 km GLOBE land mask of global-land-mask
+v1.0.0, without a threshold on the land fraction. The row at 15° N is left out, because WAM2layers removes
+the tagged moisture on the outermost ring of the domain (Sect. 2.4 of the data paper).
 
 ### 3. Track
 
