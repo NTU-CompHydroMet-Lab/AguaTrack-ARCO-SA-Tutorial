@@ -1,6 +1,6 @@
 [project]
 name = "aguatrack-arco-sa-tutorial"
-version = "0.1.0"
+version = "0.2.0"
 description = "Notebooks and scripts for the AguaTrack-ARCO-SA dataset (WAM2layers backward moisture tracking, South America, 0.25 degree, daily, 1990-2019)."
 readme = "README.md"
 requires-python = ">=3.11"

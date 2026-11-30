@@ -16,9 +16,11 @@ abstract: >-
   flood of January 2011, thirty-year precipitationsheds of six cities,
   ENSO composites for central-south Chile, the central-Chile
   megadrought, and monthly precipitationsheds of one city. Scripts
-  reproduce the other figures and the tables of the paper, rerun the
-  tracking with WAM2layers for selected receptor cells, and run the
-  resolution test of the paper.
+  reproduce the other figures and the tables of the paper and run its
+  resolution test. The repository also holds the code that generates
+  the dataset with WAM2layers v3.3.1: the configuration, the receptor
+  list, the tracking of each receptor cell and the writing of the Zarr
+  stores.
 authors:
   - family-names: "Lin"
     given-names: "Sung Che"
@@ -28,11 +30,11 @@ authors:
     affiliation: "NTU CompHydroMet Lab"
 type: software
 license: MIT
-version: "0.1.0"
-date-released: "2026-05-05"
-doi: "10.5281/zenodo.20036507"
+version: "0.2.0"
+date-released: "2026-11-30"
+doi: "10.5281/zenodo.20036506"
 repository-code: "https://github.com/NTU-CompHydroMet-Lab/AguaTrack-ARCO-SA-Tutorial"
-url: "https://doi.org/10.5281/zenodo.20036507"
+url: "https://doi.org/10.5281/zenodo.20036506"
 references:
   - type: data
     title: "AguaTrack-ARCO-SA: Analysis-Ready Cloud-Optimized South American Moisture Tracking Dataset"

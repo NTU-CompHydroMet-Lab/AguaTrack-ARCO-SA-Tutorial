@@ -108,19 +108,22 @@ with paths on disk. To pin a revision of the Hugging Face repository, write it i
 ## How to cite
 
 **Companion code**, archived on Zenodo
-([DOI: `10.5281/zenodo.20036507`](https://doi.org/10.5281/zenodo.20036507)):
+([DOI: `10.5281/zenodo.20036506`](https://doi.org/10.5281/zenodo.20036506)):
 
 ```bibtex
-@software{aguatrack_arco_sa_tutorial_v0_1_0,
+@software{aguatrack_arco_sa_tutorial_v0_2_0,
   author    = {Lin, Sung Che and Hung, Ho Tin},
   title     = {{AguaTrack-ARCO-SA Tutorial}},
-  version   = {v0.1.0},
-  date      = {2026-05-05},
+  version   = {v0.2.0},
+  date      = {2026-11-30},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.20036507},
-  url       = {https://doi.org/10.5281/zenodo.20036507},
+  doi       = {10.5281/zenodo.20036506},
+  url       = {https://doi.org/10.5281/zenodo.20036506},
 }
 ```
+
+This DOI always resolves to the latest version. Each version also has its own DOI, listed on the
+Zenodo record.
 
 **Dataset.** Cite the dataset from its Hugging Face card, which has a citation block:
 [`AguaTrack/AguaTrack-ARCO-SA`](https://huggingface.co/datasets/AguaTrack/AguaTrack-ARCO-SA)
